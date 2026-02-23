@@ -1,0 +1,12 @@
+__pycache__
+*.pyc
+*.pyo
+venv/
+.venv/
+venv
+*.db
+data/
+*.joblib
+.env
+.git
+.gitignore

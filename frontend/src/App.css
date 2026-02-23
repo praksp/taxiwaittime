@@ -1,0 +1,526 @@
+:root {
+  --bg: #0f0f12;
+  --surface: #1a1a20;
+  --surface2: #25252e;
+  --text: #f0f0f5;
+  --text-muted: #8a8a9a;
+  --accent: #22c55e;
+  --accent-hover: #16a34a;
+  --danger: #ef4444;
+  --radius: 12px;
+  --font: 'DM Sans', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+.app {
+  min-height: 100vh;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+header p {
+  color: var(--text-muted);
+  margin: 0;
+  font-size: 1rem;
+}
+
+main {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 700px) {
+  main {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.order-section {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.result-section {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  min-height: 200px;
+}
+
+.restaurant-selector h3,
+.menu-selector h3,
+.location-input h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.restaurant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+.restaurant-card {
+  background: var(--surface2);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+  color: var(--text);
+  font-family: inherit;
+}
+
+.restaurant-card:hover {
+  border-color: var(--accent);
+  background: rgba(34, 197, 94, 0.08);
+}
+
+.restaurant-card.selected {
+  border-color: var(--accent);
+  background: rgba(34, 197, 94, 0.15);
+}
+
+.restaurant-card .name {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.restaurant-card .meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.efficiency-badge {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.efficiency-badge span {
+  padding: 0.25rem 0.5rem;
+  background: var(--surface2);
+  border-radius: 4px;
+}
+
+.zip-search {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--surface2);
+  margin-bottom: 1rem;
+}
+
+.zip-search h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.zip-input-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.zip-input-row input {
+  flex: 1;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--surface2);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.zip-input-row input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.zip-input-row button {
+  padding: 0.6rem 1.25rem;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.zip-input-row button:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.zip-input-row button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.error-inline {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--danger);
+}
+
+.google-restaurants {
+  margin-top: 1rem;
+}
+
+.result-label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0 0 0.5rem;
+}
+
+.restaurant-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.google-restaurant-card {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface2);
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+
+.google-restaurant-card .rank {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: white;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.google-restaurant-card .info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.google-restaurant-card .name {
+  font-weight: 600;
+}
+
+.google-restaurant-card .address {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.google-restaurant-card .meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: var(--surface2);
+  border-radius: 8px;
+}
+
+.menu-item .info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.menu-item .name {
+  font-weight: 500;
+}
+
+.menu-item .prep {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.menu-item .controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.menu-item .controls button {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.menu-item .controls button:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.menu-item .controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.menu-item .qty {
+  min-width: 1.5rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.location-input .hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0 0 0.75rem;
+}
+
+.coords {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.field input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--surface2);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.error {
+  padding: 0.75rem 1rem;
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--danger);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.loading {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.actions button {
+  flex: 1;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  border: none;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.actions button:first-child {
+  background: var(--surface2);
+  color: var(--text);
+}
+
+.actions button:first-child:hover:not(:disabled) {
+  background: #2f2f3a;
+}
+
+.actions button.primary {
+  background: var(--accent);
+  color: white;
+}
+
+.actions button.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.eta-display {
+  text-align: center;
+}
+
+.eta-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.eta-main .minutes {
+  font-size: 3.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}
+
+.eta-main .unit {
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.eta-label {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0 0 0.5rem;
+}
+
+.confidence {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.confidence span {
+  padding: 0.35rem 0.75rem;
+  background: var(--surface2);
+  border-radius: 6px;
+}
+
+.breakdown {
+  margin-top: 1rem;
+}
+
+.breakdown .bar {
+  display: flex;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface2);
+}
+
+.breakdown .segment {
+  min-width: 2px;
+  transition: width 0.3s;
+}
+
+.breakdown .segment.prep {
+  background: #3b82f6;
+}
+
+.breakdown .segment.pickup {
+  background: #f59e0b;
+}
+
+.breakdown .segment.delivery {
+  background: #22c55e;
+}
+
+.breakdown .segment.buffer {
+  background: #8b5cf6;
+}
+
+.breakdown .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  justify-content: center;
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.breakdown .legend span.prep { color: #3b82f6; }
+.breakdown .legend span.pickup { color: #f59e0b; }
+.breakdown .legend span.delivery { color: #22c55e; }
+.breakdown .legend span.buffer { color: #8b5cf6; }
+
+.order-confirmation {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--surface2);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.order-confirmation code {
+  background: var(--bg);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+}

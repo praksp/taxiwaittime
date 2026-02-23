@@ -1,0 +1,26 @@
+services:
+  backend:
+    build: ./backend
+    container_name: eta-backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - backend_data:/app/data
+    environment:
+      - DB_PATH=/app/data/eta.db
+      - MODEL_PATH=/app/data/confidence_model.joblib
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+
+  frontend:
+    build: ./frontend
+    container_name: eta-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_PROXY_TARGET=http://backend:8080
+    depends_on:
+      - backend
+
+volumes:
+  backend_data:
+    # Persists SQLite DB and ML model across container restarts
